@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone shop</title>
+    <style>
+      
+body, h1, h2, h3, h4, p, ul {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  
+}
+
+body {
+  overflow-y: scroll;
+  background: linear-gradient(-45deg, #ff7e5f, #feb47b, #4facfe, #00f2fe);
+  background-size: 400% 400%;
+  animation: flow 20s ease infinite;
+  filter: url(#wave);
+  line-height: 1.9;
+  overflow: auto;
+}
+
+
+@keyframes flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+header h1 {
+  color: wheat;
+  text-shadow: black;
+  padding-top: 5px;
+  font-weight: bold;
+  text-align: center;
+}
+
+header {
+  position: sticky;
+    top: 0; 
+  background: rgba(105, 101, 101, 0.664);  
+  backdrop-filter: blur(12px);           
+  -webkit-backdrop-filter: blur(12px);   
+ 
+  z-index: 1000;                         
+}
+
+nav {
+  display: flex;
+  justify-content: center; 
+}
+
+nav ul {
+  display: flex;
+ text-align: center;
+  list-style: none;
+margin: 5px;
+  border-radius: 10px;
+  border-color: whitesmoke;
+  width: 90%;
+ box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background-color: rgba(255, 255, 255, 0.2); 
+  backdrop-filter: blur(10px);                
+  -webkit-backdrop-filter: blur(10px);        
+  border: 1px solid rgba(255, 255, 255, 0.3); 
+}
+
+nav ul li {
+  margin: 5px 42px 5px 42px;
+  padding: 2px 75px 2px 75px;
+  background-color: whitesmoke;
+  border-radius: 30px;
+}
+
+nav ul li a {
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  margin: 20px 35px 10px 35px;
+  background: #d6edff52;
+  text-align: center;
+  height: 70%;
+  padding: 10vh 0px 5px 0px;
+  border-radius: 20px;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.products {
+  display: flex;
+  flex-wrap: nowrap;          
+  justify-content: flex-start;    
+  align-items: flex-start;
+  gap: 20px;
+  padding: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+ margin: 10px 0px 50px 0px;
+  overflow: hidden;           
+  scrollbar-width: none;      
+  -ms-overflow-style: none;   
+}
+
+
+.products::-webkit-scrollbar {
+  display: none;
+}
+
+
+.products:hover {
+  overflow-x: auto;           
+  -webkit-overflow-scrolling: touch; 
+}
+
+
+.products article {
+  background: #fffffffd;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  padding: 0px 10px 20px 10px;
+  width: 250px;
+  height: 80vh;
+  flex-shrink: 0;             
+  text-align: center;
+  margin: 10px 10px 10px 10px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  transition: 
+    transform 0.3s ease, 
+    box-shadow 0.3s ease;
+    position: relative; 
+}
+
+
+.products article:hover {
+  transform: scale(1.05);
+  box-shadow: 4px 4px 16px rgba(0,0,0,0.2);
+}
+
+
+
+.products img {
+  display: block;
+  margin: 0 auto;
+  height: 150px;
+  object-fit: contain;
+}
+
+
+aside {
+    background-color: rgba(255, 255, 255, 0.2); 
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);                
+  -webkit-backdrop-filter: blur(10px);        
+  border: 1px solid rgba(255, 255, 255, 0.3); 
+  padding: 1rem;
+  margin: 1rem;
+  text-align: center;
+  border-left: 5px solid #3776d4;
+}
+
+
+footer {
+  background: #3769d4;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+
+.floating {
+  animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%   { transform: translate(-30px, -30px); }
+  25%  { transform: translate(300px, 10px); }
+  50%  { transform: translate(-300px, 10px); }
+  75%  { transform: translate(70px, 70px); }
+  100% { transform: translate(-30px, -30px); }
+}
+
+
+@keyframes scrollLoop {
+  0%   { transform: translateX(100%); }
+  20%  { transform: translateX(50%); }
+  40%  { transform: translateX(0); }
+  60%  { transform: translateX(-50%); }
+  80%  { transform: translateX(-100%); }
+  100% { transform: translateX(-200%); }
+}
+
+.offer {
+  position: absolute;
+  bottom: 30px;
+  left: 0px;
+  font-size: 50px;
+  font-weight: bold;
+  color: red;
+}
+
+aside{
+  position: relative;
+  padding-bottom: 20px;
+  font-size: large;
+  font-weight: bold;
+    border-radius: 0 20px 20px 0;
+}
+.gif {
+  position: absolute; 
+  bottom: 0;       
+  right: 0;         
+}
+
+
+.arrow {
+  width: 30px;
+  height: 30px;
+  border-left: 4px solid white;   
+  border-bottom: 4px solid white;
+  transform: rotate(-45deg);
+  margin: 20px auto;
+  
+  
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0) rotate(-45deg);
+  }
+  40% {
+    transform: translateY(10px) rotate(-45deg);
+  }
+  60% {
+    transform: translateY(5px) rotate(-45deg);
+  }
+}
+
+article a {
+  color: white;
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0.664);
+    left: 30%;  
+  bottom: 20px;   
+ box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
+  border-radius: 100px;
+  text-decoration: none;
+  font-family: "Poppins", Arial, sans-serif; 
+  position: absolute;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+article a:hover {
+  background-color: rgba(255, 126, 95, 0.9); 
+}
+
+
+@media (max-width: 480px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    position: static;
+    top: auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  nav {
+    justify-content: center;
+  }
+  nav ul {
+    width: 100%;
+    margin: 8px 0;
+    padding: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    box-sizing: border-box;
+  }
+  nav ul li {
+    margin: 6px 0;
+    padding: 10px 14px;      
+    border-radius: 14px;
+  }
+
+  .hero {
+    margin: 8px;
+    padding: 16px;
+    height: auto;
+    max-width: 100%;
+    overflow-x: hidden;
+    border-radius: 16px;
+  }
+  .hero h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .products {
+    display: flex;
+    flex-direction: column;  
+    align-items: stretch;
+    gap: 16px;
+    padding: 1rem;
+    margin: 0;
+    width: 100%;
+    height: auto;
+    overflow: visible;       
+    scrollbar-width: none;
+  }
+  .products::-webkit-scrollbar { display: none; }
+
+  .products article {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 12px;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+  }
+  .products article:hover {
+    transform: none;         
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .products img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  article a {
+    position: static;        
+    display: inline-block;
+    margin: 12px auto 0;
+    left: auto;
+    bottom: auto;
+    text-align: center;
+  }
+
+  aside {
+    position: relative;
+    margin: 8px;
+    padding: 16px;
+    max-width: 100%;
+    border-radius: 12px;
+  }
+
+  .offer {
+    position: static;        
+    font-size: 24px;
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  .gif {
+    position: static;
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 8px 0 0 auto;
+  }
+
+  .arrow {
+    margin: 16px auto;
+  }
+
+  footer {
+    width: 100%;
+    margin: 8px 0 0;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+}
+
+    </style>
+    
+</head>
+<body>
+    <header>
+    <h1>Delta Drones</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+      
+        <li><a href="#">Collections</a></li>
+       
+        <li><a href="#">About Us</a></li>
+       
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <main>
+    <section class="hero">
+       <h2>Captured from above, unlike anything before.</h2>
+            <img src="media\matrice4t-02_1024x1024.webp" width="200" class="floating">
+      <p>Explore now and own the sky</p>
+      <br><br><br>
+      <div class="arrow"></div>
+       <div class="arrow"></div>
+        <div class="arrow"></div>
+    </section>
+
+<section class="products">
+
+      <article>
+        <img src="media\matrice4t-02_1024x1024.webp" alt="Dron image1">
+        <h3>DJI Air 3S</h3>
+        <br>
+        <p>1″ CMOS Primary Camera | Dual-Camera 4K/60fps HDR Video & 14 Stops of Dynamic Range | Free Panorama, Seamless and Detailed | Nightscape Omnidirectional Obstacle Sensing | Next-Gen Smart RTH With Enhanced Precision | 45-Min Flight Time, 20km Video Transmission</p>
+        
+        <a href="#">know More</a>
+      </article>
+      <article>
+        <img src="media\drone-inline1.webp" alt="Drone imag2">
+        <h3>DJI Mini 4 Pro</h3>
+        <br>
+        <p>Under 249 g | 4K/60fps HDR True Vertical Shooting | Omnidirectional Obstacle Sensing | Extended Battery Life | 20km FHD Video Transmission | ActiveTrack 360°</p>
+        
+        <a href="#">know More</a>
+      </article>
+      <article>
+        <img src="media\download.png"  alt="Dron img3">
+        <h3>DJI RC Pro 2</h3>
+        <br>
+        <p>7-inch High-Bright Mini-LED Display | Collapsible Control Sticks With No Assembly Required | Rotatable Display for Instant Vertical Shooting | Extend to Start, Collapse to Turn off the Screen | Built-in Mic & Direct Connection to DJI Mic Series | 4-Hour Battery Life & 128GB Storage</p>
+        
+        <a href="#">know More</a>
+      </article>
+        <article>
+        <img src="media\diflip.jpg"  alt="Dron img4">
+        <h3>DJI Flip</h3>
+        <br>
+        <p>Foldable Full-Coverage Propeller Guard | Under 249 g | Subject Tracking, Capture Your Best Angle | 1/1.3-inch CMOS Sensor | 4K/60fps HDR Video | 31-Min Max Flight Time</p>
+        
+        <a href="#">know More</a>
+      </article>
+       </article>
+        <article>
+        <img src="media\downloadneo.jpg"  alt="Dron img4">
+        <h3>DJI Neo</h3>
+        <br>
+        <p>135 g, Light & Portable | Palm Takeoff & Landing | Subject Tracking, QuickShots | Multiple Control Options | 4K Ultra-Stabilized Video | Full-Coverage Propeller Guards</p>
+      
+        <a href="#">know More</a>
+      </article>
+    </section>
+
+    <aside>
+      <img class="gif" src="media\Online Shopping.gif" alt="Animated GIF">
+      <h4 class="offer">Summer Offer!</h4>
+      <p>Flat 20% off on accesories. Limited time only!</p>
+      <p class="offer2">
+  Flat 20% ON
+  Drone accessories
+  Propellers
+  Batteries
+  Chargers
+  Covers
+</p>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Delta Drones</p>
+  </footer>
+</body>
+</html>
+</body>
+</html>
